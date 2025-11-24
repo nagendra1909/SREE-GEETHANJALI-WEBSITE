@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0f172a;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base Typography */
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out;
+}
+
+/* Utility Classes */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Glass Effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #1e3a8a 0%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shadow Utilities */
+.shadow-gold {
+  box-shadow: 0 10px 40px rgba(251, 191, 36, 0.3);
+}
+
+.shadow-navy {
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.3);
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply rounded-full bg-gold px-8 py-4 font-sans text-lg font-semibold text-navy transition-all duration-300 hover:bg-warm-gold hover:shadow-2xl hover:scale-105;
+}
+
+.btn-secondary {
+  @apply rounded-full border-2 border-white bg-white/10 px-8 py-4 font-sans text-lg font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-navy hover:shadow-2xl hover:scale-105;
+}
+
+/* Section Spacing */
+.section-padding {
+  @apply py-20 px-4 md:py-28;
+}
+
+/* Container */
+.container-custom {
+  @apply container mx-auto max-w-7xl px-4;
+}
+
+/* Heading Styles */
+.heading-primary {
+  @apply mb-4 font-serif text-4xl font-bold text-navy md:text-5xl lg:text-6xl;
+}
+
+.heading-secondary {
+  @apply mb-3 font-serif text-2xl font-bold text-navy;
+}
+
+/* Text Styles */
+.text-body {
+  @apply font-sans leading-relaxed text-gray-700;
+}
+
+.text-muted {
+  @apply font-sans text-gray-600;
+}
+
+/* Divider */
+.divider-gold {
+  @apply mx-auto mb-6 h-1 w-24 bg-gold;
+}
+
+/* Card Styles */
+.card {
+  @apply overflow-hidden rounded-2xl bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl;
+}
+
+/* Loading Animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Responsive Image */
+.responsive-img {
+  @apply h-full w-full object-cover;
+}
+
+/* Overlay */
+.overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent;
+}
+
+/* Focus Styles */
+*:focus {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+button:focus,
+a:focus {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
